@@ -1,14 +1,15 @@
 ---
-import { asset, brand, navigation, units } from '../data/site';
+import { asset, brand, navigation, whatsapp } from '../data/site';
 import Icon from './Icon.astro';
+const footerNavigation = [navigation[0], { href: '#formacao', label: 'Formação e família' }, ...navigation.slice(1)];
 ---
 <footer class="site-footer">
   <div class="container">
     <div class="footer-main">
-      <div class="footer-brand"><a href="#topo"><img src={asset('images/logo-horizontal-640.webp')} width="640" height="145" alt="Interação Artes Marciais" loading="lazy" /></a><p>Formando vencedores<br />dentro e fora do tatame.</p></div>
-      <div><p class="small-label">Explore</p><nav aria-label="Navegação do rodapé">{navigation.map(item => <a href={item.href}>{item.label}</a>)}</nav></div>
-      <div><p class="small-label">Perto de você</p><nav aria-label="Unidades no rodapé">{units.map(unit => <a href={`#unidade-${unit.id}`}>{unit.city}<Icon name="pin" /></a>)}<a href={brand.instagram} target="_blank" rel="noopener noreferrer">Instagram<Icon name="instagram" /></a></nav></div>
+      <div class="footer-brand" data-reveal><a href="#topo" aria-label="Interação Artes Marciais — voltar ao início"><img src={asset('images/logo-vertical-480.webp')} width="480" height="355" alt="Interação Artes Marciais" loading="lazy" decoding="async" /></a><p>Formando vencedores dentro e fora do tatame. Unidades em Betim, Contagem e Belo Horizonte.</p></div>
+      <div data-reveal><p class="small-label">Navegue</p><nav aria-label="Navegação do rodapé">{footerNavigation.map(item => <a href={item.href}>{item.label}</a>)}</nav></div>
+      <div data-reveal><p class="small-label">Fale com a gente</p><nav class="footer-contact" aria-label="Contato no rodapé"><a href={whatsapp()} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />WhatsApp {brand.displayPhone}<span class="sr-only"> (abre o WhatsApp)</span></a><a href={brand.instagram} target="_blank" rel="noopener noreferrer"><Icon name="instagram" />{brand.instagramHandle}</a><a href="#contato"><Icon name="pin" />Endereços das unidades</a></nav></div>
     </div>
-    <div class="footer-bottom"><p>© {new Date().getFullYear()} Interação Artes Marciais.</p><p class="frzn-credit">Desenvolvido pela {brand.developerUrl ? <a href={brand.developerUrl} target="_blank" rel="noopener noreferrer" class="frzn">FRZN<Icon name="out" /></a> : <strong class="frzn">FRZN<span aria-hidden="true">↗</span></strong>}</p><a href="#topo" class="back-top">Voltar ao topo <span aria-hidden="true">↑</span></a></div>
+    <div class="footer-bottom"><p>© {new Date().getFullYear()} Interação Artes Marciais · Fundada e administrada pelo Mestre Lecio Mizael</p><p class="frzn-credit">Desenvolvido pela {brand.developerUrl ? <a href={brand.developerUrl} target="_blank" rel="noopener noreferrer" class="frzn">FRZN<Icon name="out" /></a> : <strong class="frzn">FRZN<span aria-hidden="true">↗</span></strong>}</p><a href="#topo" class="back-top">Voltar ao topo <span aria-hidden="true">↑</span></a></div>
   </div>
 </footer>
