@@ -5,5 +5,5 @@ interface Props { href?: string; label?: string; context?: string; class?: strin
 const { href = whatsapp(), label = 'Falar no WhatsApp', context, class: className = '' } = Astro.props;
 ---
 <a class:list={['button', 'button-whatsapp', className]} href={href} target="_blank" rel="noopener noreferrer">
-  <Icon name="whatsapp" /><span>{label}{context && <span class="sr-only"> — {context}</span>}</span><Icon name="out" class="button-end" />
+  <Icon name="whatsapp" /><span>{label}{context && <span class="sr-only"> — {context}</span>}<span class="sr-only"> (abre o WhatsApp)</span></span><Icon name="out" class="button-end" />
 </a>
