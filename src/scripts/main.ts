@@ -41,10 +41,12 @@ if ('IntersectionObserver' in window) {
   const bar = document.querySelector<HTMLElement>('.mobile-contact');
   if (bar) {
     const visible = new Set<Element>();
+    // Ignore the strip covered by the sticky header, so the bar returns as soon as the hero buttons scroll out of sight.
+    const headerOffset = document.querySelector<HTMLElement>('.site-header')?.offsetHeight ?? 0;
     const contactObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target));
       bar.classList.toggle('is-hidden', visible.size > 0);
-    });
+    }, { rootMargin: `-${headerOffset}px 0px 0px 0px` });
     document.querySelectorAll('.hero-actions, #contato, .site-footer').forEach(element => contactObserver.observe(element));
   }
 }
