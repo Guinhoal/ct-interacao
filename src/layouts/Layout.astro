@@ -25,6 +25,7 @@ const schema = {
     <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} />
     <link rel="icon" type="image/png" sizes="32x32" href={asset('images/favicon-32.png')} /><link rel="apple-touch-icon" href={asset('images/apple-touch-icon.png')} />
     <link rel="preload" href={archivoFont} as="font" type="font/woff2" crossorigin /><link rel="preload" href={figtreeFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.add('reveal-off')},2500);</script>
     <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
   </head>
   <body><slot /><script>import '../scripts/main';</script></body>
