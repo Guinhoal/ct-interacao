@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import archivoFont from '../assets/fonts/Archivo-Variable.woff2?url';
+import figtreeFont from '../assets/fonts/Figtree-Variable.woff2?url';
+import { asset, brand, units } from '../data/site';
+const title = 'Interação Artes Marciais | Betim, Contagem e Belo Horizonte';
+const description = 'Taekwondo, Judô, Defesa Pessoal e Muay Thai. Conheça a Interação Artes Marciais e suas 3 unidades em Minas Gerais, sob a direção do Mestre Lecio Mizael.';
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const socialImage = Astro.site ? new URL(asset('images/turma-hero-1240.webp'), Astro.site) : undefined;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: brand.name,
+  description, telephone: '+55 31 97261-9965', sameAs: [brand.instagram],
+  founder: { '@type': 'Person', name: 'Lecio Mizael' },
+  department: units.map(unit => ({ '@type': 'SportsActivityLocation', name: `${brand.name} — ${unit.city}`, telephone: '+55 31 97261-9965', address: { '@type': 'PostalAddress', streetAddress: `${unit.street} — ${unit.neighborhood}`, addressLocality: unit.city, addressRegion: 'MG', addressCountry: 'BR' } })),
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title><meta name="description" content={description} /><meta name="author" content="FRZN" /><meta name="theme-color" content="#031b4a" />
+    <meta property="og:type" content="website" /><meta property="og:locale" content="pt_BR" /><meta property="og:site_name" content={brand.name} /><meta property="og:title" content={title} /><meta property="og:description" content={description} />
+    {canonical && <><link rel="canonical" href={canonical} /><meta property="og:url" content={canonical} /></>}
+    {socialImage && <><meta property="og:image" content={socialImage} /><meta property="og:image:alt" content="Alunos e professores da Interação Artes Marciais reunidos no tatame." /><meta name="twitter:image" content={socialImage} /></>}
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/png" sizes="32x32" href={asset('images/favicon-32.png')} /><link rel="apple-touch-icon" href={asset('images/apple-touch-icon.png')} />
+    <link rel="preload" href={archivoFont} as="font" type="font/woff2" crossorigin /><link rel="preload" href={figtreeFont} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  </head>
+  <body><slot /><script>import '../scripts/main';</script></body>
+</html>

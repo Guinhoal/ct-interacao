@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import WhatsApp from './WhatsApp.astro';
+import { asset, navigation } from '../data/site';
+---
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header" id="topo">
+  <div class="container header-inner">
+    <a class="brand" href="#topo" aria-label="Interação Artes Marciais — início"><img src={asset('images/logo-horizontal-640.webp')} alt="Interação Artes Marciais" width="640" height="145" /></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" hidden><span data-menu-label>Menu</span><Icon name="menu" /></button>
+    <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
+      {navigation.map(item => <a href={item.href}>{item.label}</a>)}
+      <WhatsApp class="nav-contact" />
+    </nav>
+  </div>
+</header>

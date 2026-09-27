@@ -1,0 +1,14 @@
+---
+import { asset, brand, navigation, units } from '../data/site';
+import Icon from './Icon.astro';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand"><a href="#topo"><img src={asset('images/logo-horizontal-640.webp')} width="640" height="145" alt="Interação Artes Marciais" loading="lazy" /></a><p>Formando vencedores<br />dentro e fora do tatame.</p></div>
+      <div><p class="small-label">Explore</p><nav aria-label="Navegação do rodapé">{navigation.map(item => <a href={item.href}>{item.label}</a>)}</nav></div>
+      <div><p class="small-label">Perto de você</p><nav aria-label="Unidades no rodapé">{units.map(unit => <a href={`#unidade-${unit.id}`}>{unit.city}<Icon name="out" /></a>)}<a href={brand.instagram} target="_blank" rel="noopener noreferrer">Instagram<Icon name="instagram" /></a></nav></div>
+    </div>
+    <div class="footer-bottom"><p>© {new Date().getFullYear()} Interação Artes Marciais.</p><p class="frzn-credit">Desenvolvido pela {brand.developerUrl ? <a href={brand.developerUrl} target="_blank" rel="noopener noreferrer" class="frzn">FRZN<Icon name="out" /></a> : <strong class="frzn">FRZN<span aria-hidden="true">↗</span></strong>}</p><a href="#topo" class="back-top">Voltar ao topo <span aria-hidden="true">↑</span></a></div>
+  </div>
+</footer>
