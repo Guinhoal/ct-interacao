@@ -72,3 +72,65 @@ if (dialog && typeof dialog.showModal === 'function') {
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { document.body.classList.remove('dialog-open'); opener?.focus({ preventScroll: true }); });
 }
+
+// Entrance animations: sections appear as they scroll into view. Without JavaScript,
+// or with reduced motion, everything stays visible (see global.css).
+(window as Window & { __revealReady?: boolean }).__revealReady = true;
+const prefersMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+const revealTargets = [...document.querySelectorAll<HTMLElement>('[data-reveal], [data-animate]')];
+if (!prefersMotion || !('IntersectionObserver' in window)) {
+  revealTargets.forEach(element => element.classList.add('is-visible'));
+} else {
+  revealTargets.forEach(element => {
+    if (!element.hasAttribute('data-reveal')) return;
+    const siblings = [...(element.parentElement?.children ?? [])].filter(child => child.hasAttribute('data-reveal'));
+    const position = siblings.indexOf(element);
+    if (position > 0) element.style.setProperty('--reveal-delay', `${Math.min(position, 5) * 90}ms`);
+  });
+  const revealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  revealTargets.forEach(element => revealObserver.observe(element));
+}
+
+// Hero numbers count up once (03 unidades, 04+ anos).
+if (prefersMotion) {
+  document.querySelectorAll<HTMLElement>('.hero-facts .fact-number').forEach(number => {
+    const text = number.firstChild;
+    if (!text || text.nodeType !== Node.TEXT_NODE) return;
+    const target = Number.parseInt(text.textContent ?? '', 10);
+    if (!Number.isFinite(target) || target <= 0) return;
+    const pad = (text.textContent ?? '').trim().length;
+    const duration = 900;
+    let start = 0;
+    const step = (time: number) => {
+      if (!start) start = time;
+      const progress = Math.min((time - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      text.textContent = String(Math.round(target * eased)).padStart(pad, '0');
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    text.textContent = '0'.padStart(pad, '0');
+    window.setTimeout(() => requestAnimationFrame(step), 450);
+  });
+}
+
+// Copy the WhatsApp number (the button only appears where the clipboard is available).
+document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach(button => {
+  if (!navigator.clipboard || !window.isSecureContext) return;
+  button.hidden = false;
+  const status = button.parentElement?.querySelector<HTMLElement>('.copy-status');
+  button.addEventListener('click', async () => {
+    const value = button.dataset.copy ?? '';
+    try {
+      await navigator.clipboard.writeText(value);
+      if (status) status.textContent = 'Número copiado.';
+    } catch {
+      if (status) status.textContent = `Não foi possível copiar. O número é ${value}.`;
+    }
+  });
+});
