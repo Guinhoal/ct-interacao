@@ -1,6 +1,6 @@
 # Interação Artes Marciais
 
-Site institucional modernizado com **Astro 7, TypeScript e CSS responsivo**. Gera páginas estáticas em `dist/`, com fotos WebP e fontes Archivo/Figtree locais. O contato acontece pelo WhatsApp central, com mensagens preparadas por unidade ou modalidade.
+Site institucional modernizado c **Astro 7, TypeScript e CSS responsivo**. Gera páginas estáticas em `dist/`, com fotos WebP e fontes Archivo/Figtree locais. O contato acontece pelo WhatsApp central, com mensagens preparadas por unidade ou modalidade.
 
 O rodapé inclui **“Desenvolvido pela FRZN”**, sem link, conforme solicitado. A versão original permanece em `interacao-site/` e `interacao-site.zip`; o manual e os materiais de marca também foram preservados.
 
